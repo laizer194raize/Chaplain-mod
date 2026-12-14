@@ -37,12 +37,12 @@ public final class ChaplainRelic extends Item {
             if (user.getCooldowns().isOnCooldown(this)) return InteractionResult.CONSUME;
             holyJudgment(serverLevel, user);
             user.getCooldowns().addCooldown(this, JUDGMENT_COOLDOWN);
-            user.displayClientMessage(Component.literal("✦ HOLY JUDGMENT ✦"), true);
+            user.sendOverlayMessage(Component.literal("✦ HOLY JUDGMENT ✦"));
         } else {
             if (user.getCooldowns().isOnCooldown(this)) return InteractionResult.CONSUME;
             apostleStrike(serverLevel, user);
             user.getCooldowns().addCooldown(this, STRIKE_COOLDOWN);
-            user.displayClientMessage(Component.literal("✦ APOSTLE STRIKE ✦"), true);
+            user.sendOverlayMessage(Component.literal("✦ APOSTLE STRIKE ✦"));
         }
         return InteractionResult.SUCCESS;
     }
@@ -58,12 +58,13 @@ public final class ChaplainRelic extends Item {
         if (user.getCooldowns().isOnCooldown(this)) return InteractionResult.CONSUME;
 
         target.hurtServer(serverLevel, serverLevel.damageSources().playerAttack(user), 11.0F);
-        target.knockback(0.85, user.getX() - target.getX(), user.getZ() - target.getZ());
+        target.knockback(0.85, user.getX() - target.getX(), user.getZ() - target.getZ(),
+                serverLevel.damageSources().playerAttack(user), 11.0F);
         burst(serverLevel, target.position().add(0, target.getBbHeight() * 0.55, 0), 24, 0.7);
         serverLevel.playSound(null, target.blockPosition(), SoundEvents.WARDEN_SONIC_BOOM,
                 SoundSource.PLAYERS, 0.75F, 1.15F);
         user.getCooldowns().addCooldown(this, SERMON_COOLDOWN);
-        user.displayClientMessage(Component.literal("✦ BLACK SERMON ✦"), true);
+        user.sendOverlayMessage(Component.literal("✦ BLACK SERMON ✦"));
         return InteractionResult.SUCCESS;
     }
 
@@ -79,7 +80,8 @@ public final class ChaplainRelic extends Item {
             double distance = offset.length();
             if (distance <= 5.0 && distance > 0.001 && look.dot(offset.normalize()) > 0.42) {
                 if (target.hurtServer(level, level.damageSources().playerAttack(user), 8.0F)) {
-                    target.knockback(0.55, -look.x, -look.z);
+                    target.knockback(0.55, -look.x, -look.z,
+                            level.damageSources().playerAttack(user), 8.0F);
                     hitCount++;
                 }
             }
@@ -98,7 +100,8 @@ public final class ChaplainRelic extends Item {
         for (LivingEntity target : targets) {
             if (target.distanceToSqr(center) <= 20.25) {
                 target.hurtServer(level, level.damageSources().playerAttack(user), 6.0F);
-                target.knockback(1.15, target.getX() - center.x, target.getZ() - center.z);
+                target.knockback(1.15, target.getX() - center.x, target.getZ() - center.z,
+                        level.damageSources().playerAttack(user), 6.0F);
             }
         }
         burst(level, center, 72, 2.0);
