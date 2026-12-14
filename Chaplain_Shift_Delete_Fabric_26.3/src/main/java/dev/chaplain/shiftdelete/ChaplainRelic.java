@@ -32,16 +32,17 @@ public final class ChaplainRelic extends Item {
     public InteractionResult use(Level level, Player user, InteractionHand hand) {
         if (level.isClientSide()) return InteractionResult.SUCCESS;
         if (!(level instanceof ServerLevel serverLevel)) return InteractionResult.PASS;
+        ItemStack stack = user.getItemInHand(hand);
 
         if (user.isShiftKeyDown()) {
-            if (user.getCooldowns().isOnCooldown(this)) return InteractionResult.CONSUME;
+            if (user.getCooldowns().isOnCooldown(stack)) return InteractionResult.CONSUME;
             holyJudgment(serverLevel, user);
-            user.getCooldowns().addCooldown(this, JUDGMENT_COOLDOWN);
+            user.getCooldowns().addCooldown(stack, JUDGMENT_COOLDOWN);
             user.sendOverlayMessage(Component.literal("✦ HOLY JUDGMENT ✦"));
         } else {
-            if (user.getCooldowns().isOnCooldown(this)) return InteractionResult.CONSUME;
+            if (user.getCooldowns().isOnCooldown(stack)) return InteractionResult.CONSUME;
             apostleStrike(serverLevel, user);
-            user.getCooldowns().addCooldown(this, STRIKE_COOLDOWN);
+            user.getCooldowns().addCooldown(stack, STRIKE_COOLDOWN);
             user.sendOverlayMessage(Component.literal("✦ APOSTLE STRIKE ✦"));
         }
         return InteractionResult.SUCCESS;
@@ -55,7 +56,7 @@ public final class ChaplainRelic extends Item {
         if (!(level instanceof ServerLevel serverLevel) || !target.isAlive() || target == user) {
             return InteractionResult.PASS;
         }
-        if (user.getCooldowns().isOnCooldown(this)) return InteractionResult.CONSUME;
+        if (user.getCooldowns().isOnCooldown(stack)) return InteractionResult.CONSUME;
 
         target.hurtServer(serverLevel, serverLevel.damageSources().playerAttack(user), 11.0F);
         target.knockback(0.85, user.getX() - target.getX(), user.getZ() - target.getZ(),
@@ -63,7 +64,7 @@ public final class ChaplainRelic extends Item {
         burst(serverLevel, target.position().add(0, target.getBbHeight() * 0.55, 0), 24, 0.7);
         serverLevel.playSound(null, target.blockPosition(), SoundEvents.WARDEN_SONIC_BOOM,
                 SoundSource.PLAYERS, 0.75F, 1.15F);
-        user.getCooldowns().addCooldown(this, SERMON_COOLDOWN);
+        user.getCooldowns().addCooldown(stack, SERMON_COOLDOWN);
         user.sendOverlayMessage(Component.literal("✦ BLACK SERMON ✦"));
         return InteractionResult.SUCCESS;
     }
