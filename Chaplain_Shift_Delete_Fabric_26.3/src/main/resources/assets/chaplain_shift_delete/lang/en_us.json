@@ -1,0 +1,12 @@
+{
+  "item.chaplain_shift_delete.apostle_blade": "Apostle Blade",
+  "item.chaplain_shift_delete.holy_seal": "Holy Judgment Seal",
+  "item.chaplain_shift_delete.black_sermon": "Black Sermon",
+  "item.chaplain_shift_delete.black_sermon.hint": "Black Sermon: right-click a living target",
+  "message.chaplain_shift_delete.apostle_strike": "✦ APOSTLE STRIKE ✦",
+  "message.chaplain_shift_delete.holy_judgment": "✦ HOLY JUDGMENT ✦",
+  "message.chaplain_shift_delete.black_sermon": "✦ BLACK SERMON ✦",
+  "key.chaplain_shift_delete.shift_delete": "Chaplain Light Pillar (Shift + Delete)",
+  "message.chaplain_shift_delete.shift_delete": "✦ CHAPLAIN: JUDGMENT FROM ABOVE ✦",
+  "message.chaplain_shift_delete.cooldown": "This ability is still recharging."
+}
